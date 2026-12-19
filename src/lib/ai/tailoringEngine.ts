@@ -1,4 +1,5 @@
 import { callOpenAI } from './client';
+import { PAID_RESUME_MODEL } from './models';
 import type { AIResponse, ParsedJobData } from './types';
 
 export interface TailoredResume {
@@ -114,7 +115,7 @@ export async function tailorResume(
     `The empty arrays above illustrate the schema only. Populate change_summary with at least one specific edit you actually made. Populate matched_requirements with evidence, not just copied requirement names. Leave gaps empty only when none are missing.`;
 
   const result = await callOpenAI<TailoredResume>(TAILORING_PROMPT, userPrompt, {
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
     temperature: 0.1,
     maxTokens: 6000,
   });
@@ -125,7 +126,7 @@ export async function tailorResume(
       data: null,
       error: result.error || 'Tailoring returned no data.',
       tokens_used: result.tokensUsed,
-      model: 'gpt-4.1',
+      model: PAID_RESUME_MODEL,
     };
   }
 
@@ -136,7 +137,7 @@ export async function tailorResume(
       data: null,
       error: 'The tailoring engine did not return a complete resume.',
       tokens_used: result.tokensUsed,
-      model: 'gpt-4.1',
+      model: PAID_RESUME_MODEL,
     };
   }
 
@@ -154,7 +155,7 @@ export async function tailorResume(
     },
     error: result.error,
     tokens_used: result.tokensUsed,
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
   };
 }
 
@@ -167,7 +168,7 @@ export async function verifyTailoredResume(params: {
     `Return: {"safe":true,"unsupported_claims":[],"lost_critical_facts":[],"notes":[]}`;
 
   const result = await callOpenAI<TailoringVerification>(VERIFICATION_PROMPT, userPrompt, {
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
     temperature: 0,
     maxTokens: 1800,
   });
@@ -178,7 +179,7 @@ export async function verifyTailoredResume(params: {
       data: null,
       error: result.error || 'Verification returned no data.',
       tokens_used: result.tokensUsed,
-      model: 'gpt-4.1',
+      model: PAID_RESUME_MODEL,
     };
   }
   const unsupported = reviewStrings(result.data.unsupported_claims);
@@ -197,7 +198,7 @@ export async function verifyTailoredResume(params: {
     },
     error: result.error,
     tokens_used: result.tokensUsed,
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
   };
 }
 
@@ -219,7 +220,7 @@ export async function repairTailoredResume(
     `"unresolved_gaps":[],"questions_for_user":[]}`;
 
   const result = await callOpenAI<TailoredResume>(REPAIR_PROMPT, userPrompt, {
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
     temperature: 0,
     maxTokens: 6000,
   });
@@ -231,7 +232,7 @@ export async function repairTailoredResume(
       data: null,
       error: result.error || 'The safety repair did not return a complete resume.',
       tokens_used: result.tokensUsed,
-      model: 'gpt-4.1',
+      model: PAID_RESUME_MODEL,
     };
   }
 
@@ -249,6 +250,6 @@ export async function repairTailoredResume(
     },
     error: result.error,
     tokens_used: result.tokensUsed,
-    model: 'gpt-4.1',
+    model: PAID_RESUME_MODEL,
   };
 }

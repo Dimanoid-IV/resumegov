@@ -12,13 +12,13 @@
     "test:routes": "node --import tsx --experimental-test-module-mocks --test tests/routes/*.test.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.2.11",
+    "@next/third-parties": "^16.5.3",
     "@supabase/ssr": "^0.9.0",
     "@supabase/supabase-js": "^2.100.0",
     "docx": "^9.6.1",
     "file-saver": "^2.0.5",
     "mammoth": "^1.12.0",
-    "next": "^16.3.0",
+    "next": "^16.5.3",
     "openai": "^6.32.0",
     "pdf-parse": "^2.4.5",
     "react": "19.2.4",
@@ -32,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "tsx": "^4.20.6",
     "typescript": "^5"

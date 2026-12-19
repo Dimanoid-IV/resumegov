@@ -4,6 +4,7 @@
  */
 
 import { callOpenAI } from './client';
+import { DEFAULT_MODEL } from './models';
 import { ParsedJobData, AIResponse } from './types';
 
 const SYSTEM_PROMPT = `You are a federal job posting parser. Extract EXACT information from USAJOBS postings.
@@ -50,7 +51,7 @@ export async function parseJobPosting(
       data: null,
       error: 'Job text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -65,7 +66,7 @@ export async function parseJobPosting(
     data,
     error,
     tokens_used: tokensUsed,
-    model: 'gpt-4o-mini',
+    model: DEFAULT_MODEL,
   };
 }
 

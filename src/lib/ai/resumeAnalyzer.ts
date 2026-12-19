@@ -4,6 +4,7 @@
  */
 
 import { callOpenAI } from './client';
+import { DEFAULT_MODEL } from './models';
 import { ResumeAnalysis, AIResponse } from './types';
 
 const SYSTEM_PROMPT = `You are a federal resume analyzer. Compare a resume against job requirements and provide detailed scoring.
@@ -85,7 +86,7 @@ export async function analyzeResume(
       data: null,
       error: 'Resume text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -95,7 +96,7 @@ export async function analyzeResume(
       data: null,
       error: 'Job text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -120,7 +121,7 @@ export async function analyzeResume(
     data,
     error,
     tokens_used: tokensUsed,
-    model: 'gpt-4o-mini',
+    model: DEFAULT_MODEL,
   };
 }
 
