@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npm run build",
+  "buildCommand": "node --import tsx scripts/model-smoke.mts && npm run build",
   "installCommand": "npm install",
   "outputDirectory": ".next"
 }
