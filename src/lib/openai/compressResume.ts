@@ -1,3 +1,4 @@
+import { DEFAULT_MODEL } from "../ai/models";
 import { getOpenAIClient } from "./client";
 
 export interface CompressedResumeResult {
@@ -12,7 +13,8 @@ export async function compressResume(params: {
   hardLimit: number;
 }): Promise<CompressedResumeResult> {
   const response = await getOpenAIClient().chat.completions.create({
-    model: "gpt-4.1-mini",
+    model: DEFAULT_MODEL,
+    reasoning_effort: "none",
     temperature: 0.3,
     response_format: { type: "json_object" },
     messages: [

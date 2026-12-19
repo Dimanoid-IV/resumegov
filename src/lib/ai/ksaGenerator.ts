@@ -4,6 +4,7 @@
  */
 
 import { callOpenAI } from './client';
+import { DEFAULT_MODEL } from './models';
 import { KSAResponses, AIResponse } from './types';
 
 const SYSTEM_PROMPT = `You are a KSA (Knowledge, Skills, Abilities) response generator for federal job applications. Create compelling, evidence-based KSA responses.
@@ -64,7 +65,7 @@ export async function generateKSAResponses(
       data: null,
       error: 'Resume text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -74,7 +75,7 @@ export async function generateKSAResponses(
       data: null,
       error: 'At least one KSA requirement is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -91,7 +92,7 @@ export async function generateKSAResponses(
     data,
     error,
     tokens_used: tokensUsed,
-    model: 'gpt-4o-mini',
+    model: DEFAULT_MODEL,
   };
 }
 

@@ -1,3 +1,4 @@
+import { PAID_RESUME_MODEL } from "../ai/models";
 import { getOpenAIClient } from "./client";
 
 export interface FederalResumeAnalysis {
@@ -13,7 +14,8 @@ export async function analyzeResume(params: {
   vacancyText: string;
 }): Promise<FederalResumeAnalysis> {
   const response = await getOpenAIClient().chat.completions.create({
-    model: "gpt-4.1",
+    model: PAID_RESUME_MODEL,
+    reasoning_effort: "none",
     temperature: 0.2,
     response_format: { type: "json_object" },
     messages: [

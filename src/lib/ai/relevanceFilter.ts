@@ -4,6 +4,7 @@
  */
 
 import { callOpenAI } from './client';
+import { DEFAULT_MODEL } from './models';
 import { RelevanceAnalysis, AIResponse } from './types';
 
 const SYSTEM_PROMPT = `You are a resume relevance filter. Score each resume bullet (0-10) based on direct support of Required Specialized Experience.
@@ -52,7 +53,7 @@ export async function filterRelevance(
       data: null,
       error: 'Resume text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -62,7 +63,7 @@ export async function filterRelevance(
       data: null,
       error: 'At least one qualification is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -79,7 +80,7 @@ export async function filterRelevance(
     data,
     error,
     tokens_used: tokensUsed,
-    model: 'gpt-4o-mini',
+    model: DEFAULT_MODEL,
   };
 }
 

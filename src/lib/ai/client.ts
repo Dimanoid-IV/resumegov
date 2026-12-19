@@ -1,4 +1,7 @@
 import OpenAI from 'openai';
+import { DEFAULT_MODEL } from './models';
+
+export { DEFAULT_MODEL } from './models';
 
 let openaiInstance: OpenAI | null = null;
 
@@ -18,7 +21,6 @@ export function getOpenAIClient(): OpenAI {
   return openaiInstance;
 }
 
-export const DEFAULT_MODEL = 'gpt-4o-mini';
 export const MAX_TOKENS = 4000;
 export const TEMPERATURE = 0.1;
 
@@ -43,7 +45,8 @@ export async function callOpenAI<T>(
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
       ],
-      max_tokens: options.maxTokens || MAX_TOKENS,
+      reasoning_effort: 'none',
+      max_completion_tokens: options.maxTokens || MAX_TOKENS,
       temperature: options.temperature ?? TEMPERATURE,
       response_format: options.responseFormat || { type: 'json_object' },
     });

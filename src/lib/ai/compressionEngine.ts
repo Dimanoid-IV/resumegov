@@ -4,6 +4,7 @@
  */
 
 import { callOpenAI } from './client';
+import { DEFAULT_MODEL } from './models';
 import { CompressedResume, AIResponse } from './types';
 
 const SYSTEM_PROMPT = `You are a federal resume compression engine. Compress resumes to meet the 2-page limit while preserving ALL required qualifications.
@@ -83,7 +84,7 @@ export async function compressResume(
       data: null,
       error: 'Resume text is required',
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -109,7 +110,7 @@ export async function compressResume(
       },
       error: null,
       tokens_used: 0,
-      model: 'gpt-4o-mini',
+      model: DEFAULT_MODEL,
     };
   }
 
@@ -126,7 +127,7 @@ export async function compressResume(
     data,
     error,
     tokens_used: tokensUsed,
-    model: 'gpt-4o-mini',
+    model: DEFAULT_MODEL,
   };
 }
 
