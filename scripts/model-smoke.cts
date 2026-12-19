@@ -34,4 +34,7 @@ async function main() {
   assert.ok(review.success && review.data?.safe && review.model === 'gpt-6.1-terra', 'Terra factual verification rejected the draft');
   console.log('ResumeGov preview: Luna parsing/scoring and Terra tailoring/factual review passed.');
 }
-await main();
+void main().catch((error) => {
+  console.error(error instanceof Error ? error.message : "Smoke check failed");
+  process.exitCode = 1;
+});
